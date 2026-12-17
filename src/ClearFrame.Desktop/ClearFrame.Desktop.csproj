@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <NoWarn>$(NoWarn);CA1001;CA1416</NoWarn><ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>clearframe.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ClearFrame.Presentation/ClearFrame.Presentation.csproj"/>
+    <ProjectReference Include="../ClearFrame.Media.LibMpv/ClearFrame.Media.LibMpv.csproj"/>
+    <ProjectReference Include="../ClearFrame.Sdk/ClearFrame.Sdk.csproj"/><ProjectReference Include="../ClearFrame.AI/ClearFrame.AI.csproj"/>
+    <PackageReference Include="Avalonia" Version="12.2.2"/>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/><PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2"/>
+  </ItemGroup>
+<ItemGroup><AvaloniaResource Include="clearframe.png"/></ItemGroup></Project>

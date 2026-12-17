@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><NoWarn>$(NoWarn);CA1001</NoWarn></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ClearFrame.Media.Abstractions/ClearFrame.Media.Abstractions.csproj"/>
+    <PackageReference Include="LibVLCSharp" Version="3.10.2"/>
+  </ItemGroup>
+</Project>

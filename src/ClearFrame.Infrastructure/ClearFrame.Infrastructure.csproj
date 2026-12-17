@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ClearFrame.Media.Abstractions/ClearFrame.Media.Abstractions.csproj"/><ProjectReference Include="../ClearFrame.Application/ClearFrame.Application.csproj"/><ProjectReference Include="../ClearFrame.Analysis/ClearFrame.Analysis.csproj"/><PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16"/></ItemGroup>
+</Project>

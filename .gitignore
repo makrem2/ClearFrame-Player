@@ -1,0 +1,20 @@
+.tools/
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+artifacts/
+models/local/
+# Never commit binaries, model weights, installers or local reports
+*.onnx
+*.exe
+*.dll
+*.zip
+*.7z
+*.db
+.env
+audit.txt
+windows-validation-report.txt

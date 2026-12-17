@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><BuiltInComInteropSupport>true</BuiltInComInteropSupport><NoWarn>$(NoWarn);CA1416;CA1001</NoWarn></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/ClearFrame.Media.Abstractions/ClearFrame.Media.Abstractions.csproj"/></ItemGroup><ItemGroup><PackageReference Include="Avalonia" Version="11.3.23"/><PackageReference Include="Avalonia.Desktop" Version="11.3.23"/><PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.2"/><PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2"/></ItemGroup>
+</Project>

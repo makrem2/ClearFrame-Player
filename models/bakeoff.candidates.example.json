@@ -1,0 +1,132 @@
+[
+  {
+    "name": "notsosafety-nano",
+    "modelPath": "models/notsosafety-nano.onnx",
+    "inputSize": 256,
+    "nativeLabels": [
+      "sexual/explicit",
+      "violence/gore",
+      "sexual/suggestive",
+      "medium/photo"
+    ],
+    "labelMap": {
+      "sexual/explicit": [
+        "Sex",
+        "Nudity"
+      ],
+      "sexual/suggestive": [
+        "Suggestive"
+      ]
+    },
+    "outputIsLogits": false,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "name": "freepik-eva02",
+    "modelPath": "models/freepik.onnx",
+    "inputSize": 448,
+    "nativeLabels": [
+      "neutral",
+      "low",
+      "medium",
+      "high"
+    ],
+    "labelMap": {
+      "low": [
+        "Suggestive"
+      ],
+      "medium": [
+        "Suggestive",
+        "Nudity"
+      ],
+      "high": [
+        "Suggestive",
+        "Nudity",
+        "Sex"
+      ]
+    },
+    "outputIsLogits": false,
+    "cumulative": true,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "name": "nsfwjs-mobilenetv2",
+    "modelPath": "models/nsfwjs.onnx",
+    "inputSize": 224,
+    "nativeLabels": [
+      "Drawing",
+      "Hentai",
+      "Neutral",
+      "Porn",
+      "Sexy"
+    ],
+    "labelMap": {
+      "Porn": [
+        "Sex",
+        "Nudity"
+      ],
+      "Hentai": [
+        "Sex"
+      ],
+      "Sexy": [
+        "Suggestive"
+      ]
+    },
+    "outputIsLogits": false,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "name": "falconsai-vit",
+    "modelPath": "models/falconsai.onnx",
+    "inputSize": 224,
+    "nativeLabels": [
+      "normal",
+      "nsfw"
+    ],
+    "labelMap": {
+      "nsfw": [
+        "Nudity",
+        "Sex",
+        "Suggestive"
+      ]
+    },
+    "outputIsLogits": false,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+{"schemaVersion":"1.0","asset":{"fingerprint":"sha256:synthetic-fixture","durationUs":12000000},
+ "analysis":{"engineVersion":"0.0.0-phase0","quality":"Balanced","models":[]},
+ "events":[{"category":"Kissing","startUs":2000000,"endUs":3500000,"confidence":0.9,"reviewState":"Confirmed","evidence":["Video"]}]}

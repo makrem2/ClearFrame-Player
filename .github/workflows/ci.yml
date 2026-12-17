@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build (warnings are errors)
+        run: dotnet build ClearFrame.slnx
+      - name: Unit tests
+        run: dotnet run --project tests/ClearFrame.UnitTests --no-build
+      - name: Vulnerable dependency audit
+        shell: bash
+        run: |
+          dotnet list ClearFrame.slnx package --vulnerable --include-transitive | tee audit.txt
+          ! grep -qi "has the following vulnerable packages" audit.txt
+      - name: Privacy audit (no network APIs in product source)
+        shell: bash
+        run: bash scripts/privacy-audit.sh

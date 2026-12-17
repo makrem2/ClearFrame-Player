@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>clearframe</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ClearFrame.Domain/ClearFrame.Domain.csproj"/><ProjectReference Include="../ClearFrame.Analysis/ClearFrame.Analysis.csproj"/><ProjectReference Include="../ClearFrame.Infrastructure/ClearFrame.Infrastructure.csproj"/><ProjectReference Include="../ClearFrame.AI/ClearFrame.AI.csproj"/></ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ClearFrame.Domain/ClearFrame.Domain.csproj"/><ProjectReference Include="../ClearFrame.Application/ClearFrame.Application.csproj"/></ItemGroup>
+</Project>

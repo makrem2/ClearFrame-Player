@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>ClearFrame.Sdk</PackageId>
+    <Description>Reusable ClearFrame filtering engine SDK (license: see repository audit C-07)</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ClearFrame.Application/ClearFrame.Application.csproj"/>
+    <ProjectReference Include="../ClearFrame.Infrastructure/ClearFrame.Infrastructure.csproj"/>
+  </ItemGroup>
+</Project>

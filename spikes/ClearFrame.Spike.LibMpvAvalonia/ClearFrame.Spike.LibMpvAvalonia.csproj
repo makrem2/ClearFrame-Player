@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AllowUnsafeBlocks>true</AllowUnsafeBlocks><NoWarn>$(NoWarn);CA1416;CA1001</NoWarn></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/ClearFrame.Media.Abstractions/ClearFrame.Media.Abstractions.csproj"/></ItemGroup><ItemGroup><PackageReference Include="Avalonia" Version="12.2.2"/><PackageReference Include="Avalonia.Desktop" Version="12.2.2"/></ItemGroup>
+</Project>

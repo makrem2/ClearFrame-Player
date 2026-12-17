@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/spikes/">
+    <Project Path="spikes/ClearFrame.Spike.LibMpvAvalonia/ClearFrame.Spike.LibMpvAvalonia.csproj" />
+    <Project Path="spikes/ClearFrame.Spike.LibVlcAvalonia/ClearFrame.Spike.LibVlcAvalonia.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ClearFrame.AI/ClearFrame.AI.csproj" />
+    <Project Path="src/ClearFrame.Analysis/ClearFrame.Analysis.csproj" />
+    <Project Path="src/ClearFrame.Application/ClearFrame.Application.csproj" />
+    <Project Path="src/ClearFrame.Cli/ClearFrame.Cli.csproj" />
+    <Project Path="src/ClearFrame.Desktop/ClearFrame.Desktop.csproj" />
+    <Project Path="src/ClearFrame.Domain/ClearFrame.Domain.csproj" />
+    <Project Path="src/ClearFrame.Infrastructure/ClearFrame.Infrastructure.csproj" />
+    <Project Path="src/ClearFrame.Media.Abstractions/ClearFrame.Media.Abstractions.csproj" />
+    <Project Path="src/ClearFrame.Media.LibMpv/ClearFrame.Media.LibMpv.csproj" />
+    <Project Path="src/ClearFrame.Media.LibVlc/ClearFrame.Media.LibVlc.csproj" />
+    <Project Path="src/ClearFrame.Presentation/ClearFrame.Presentation.csproj" />
+    <Project Path="src/ClearFrame.Sdk/ClearFrame.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClearFrame.UnitTests/ClearFrame.UnitTests.csproj" />
+  </Folder>
+</Solution>
