@@ -2,6 +2,9 @@
 
 Developed by [Makrem Jebali](https://makremjebali.com/).
 
+![ClearFrame Player](screenshot.png)
+
+
 Open-source, local-first video player and reusable content-filtering engine.
 Watch local files while automatically skipping content categories you choose
 (Nudity, Sex, Kissing, Suggestive, Sexual Dialogue). All analysis runs
