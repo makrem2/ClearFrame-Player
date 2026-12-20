@@ -46,7 +46,7 @@ internal sealed class FilteringScanner : IDisposable
                 _kissNegative = ReadEmbeddings(doc.RootElement.GetProperty("negative"));
             }
         }
-        catch { _kissSession = null; }
+        catch { _kissSession?.Dispose(); _kissSession = null; } // never leak native session
     }
 
     /// <summary>True when the SigLIP2 kissing model loaded; false means the
@@ -80,16 +80,25 @@ internal sealed class FilteringScanner : IDisposable
         var cachePath = CachePath(path, enabled);
         if (cachePath is not null && File.Exists(cachePath))
         {
-            var cached = System.Text.Json.JsonSerializer.Deserialize<double[][]>(
-                await File.ReadAllTextAsync(cachePath, ct).ConfigureAwait(false));
-            if (cached is not null)
+            try
             {
-                if (enabled.Contains(ContentCategory.SexualDialogue))
-                    DialogueState = " Dialogue: cached scan (delete scan cache to rescan).";
-                progress.Report(1);
-                return cached.Select(i => new TimeInterval(
-                    MediaTimestamp.FromSeconds(i[0]),
-                    MediaTimestamp.FromSeconds(i[1]))).ToList();
+                var cached = System.Text.Json.JsonSerializer.Deserialize<double[][]>(
+                    await File.ReadAllTextAsync(cachePath, ct).ConfigureAwait(false));
+                if (cached is not null && cached.All(i => i.Length >= 2))
+                {
+                    if (enabled.Contains(ContentCategory.SexualDialogue))
+                        DialogueState = " Dialogue: cached scan (delete scan cache to rescan).";
+                    var intervals = cached.Select(i => new TimeInterval(
+                        MediaTimestamp.FromSeconds(i[0]),
+                        MediaTimestamp.FromSeconds(i[1]))).ToList();
+                    onIntervals?.Invoke(intervals); // live before progress releases playback
+                    progress.Report(1);
+                    return intervals;
+                }
+            }
+            catch (Exception) when (!ct.IsCancellationRequested)
+            {
+                try { File.Delete(cachePath); } catch { /* rescan anyway */ }
             }
         }
         var metadata = await new FfprobeMediaInspector().ProbeAsync(path, ct).ConfigureAwait(false);
@@ -185,7 +194,12 @@ internal sealed class FilteringScanner : IDisposable
                     || ((enabled.Contains(ContentCategory.Suggestive)
                          || (enabled.Contains(ContentCategory.Kissing) && !KissingDetectorActive))
                         && suggestiveScore >= suggestiveThreshold);
-                var strong = explicitScore >= 0.60 || suggestiveScore >= 0.70;
+                if (float.IsNaN(explicitScore) || float.IsNaN(suggestiveScore))
+                    throw new InvalidOperationException("Model returned NaN scores; filtering cannot be trusted.");
+                var strong =
+                    ((enabled.Contains(ContentCategory.Sex) || enabled.Contains(ContentCategory.Nudity)) && explicitScore >= 0.60)
+                    || ((enabled.Contains(ContentCategory.Suggestive)
+                         || (enabled.Contains(ContentCategory.Kissing) && !KissingDetectorActive)) && suggestiveScore >= 0.70);
                 if (hit && (strong || previousHit))
                     flagged.Add(frame.Timestamp.TotalSeconds);
                 previousHit = hit;
@@ -216,10 +230,12 @@ internal sealed class FilteringScanner : IDisposable
         if (cachePath is not null)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
-            await File.WriteAllTextAsync(cachePath,
+            var tmp = cachePath + ".tmp";
+            await File.WriteAllTextAsync(tmp,
                 System.Text.Json.JsonSerializer.Serialize(
                     result.Select(i => new[] { i.Start.TotalSeconds, i.End.TotalSeconds })),
                 ct).ConfigureAwait(false);
+            File.Move(tmp, cachePath, overwrite: true); // atomic: crash cannot corrupt cache
         }
         return result;
     }

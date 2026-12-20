@@ -118,7 +118,13 @@ public static class EventFusion
         var events = new List<DetectedEvent>();
         foreach (var group in scored.GroupBy(s => s.Category))
         {
-            if (!thresholds.ByCategory.TryGetValue(group.Key, out var threshold)) continue;
+            if (!thresholds.ByCategory.TryGetValue(group.Key, out var threshold))
+                throw new InvalidOperationException(
+                    $"No fusion threshold configured for {group.Key}; refusing to report clean.");
+            if (double.IsNaN(threshold.Review) || double.IsNaN(threshold.Confirm)
+                || threshold.Review < 0 || threshold.Confirm < threshold.Review || threshold.Confirm > 1)
+                throw new InvalidOperationException(
+                    $"Invalid fusion threshold for {group.Key}: review={threshold.Review} confirm={threshold.Confirm}.");
             var candidates = group.Where(s => ValidateScore(s.Score) >= threshold.Review)
                 .OrderBy(s => s.Interval.Start).ToList();
             ScoredInterval? current = null;

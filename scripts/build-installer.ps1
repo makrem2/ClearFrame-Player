@@ -22,6 +22,7 @@ dotnet publish src/ClearFrame.Desktop -c Release -r win-x64 --self-contained tru
 # Licence texts ship inside the installed app, not only in the repo
 Copy-Item LICENSE $out
 Copy-Item THIRD_PARTY_NOTICES.md $out
+Copy-Item SOURCE_OFFER.md $out
 Copy-Item $mpv.FullName $out
 # FFmpeg/ffprobe beside the exe so end users need no install
 foreach ($tool in "ffmpeg.exe","ffprobe.exe") {

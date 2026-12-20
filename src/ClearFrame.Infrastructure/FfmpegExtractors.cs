@@ -59,7 +59,7 @@ public sealed class FfmpegFrameExtractor(string ffmpegPath = "ffmpeg") : IFrameE
         using var process = FfmpegProcess.Start(ffmpegPath,
         [
             "-v", "error", "-hwaccel", "auto", "-ss", FfmpegProcess.Seconds(window.Start),
-            "-i", path, "-t", duration.ToString("F3", CultureInfo.InvariantCulture),
+            "-protocol_whitelist", "file", "-i", path, "-t", duration.ToString("F3", CultureInfo.InvariantCulture),
             // fps resamples to a constant rate, so frame i presents at
             // window.Start + i/rate by construction (VFR sources are
             // duplicated/dropped by the filter). Aspect is preserved with padding;
@@ -121,7 +121,7 @@ public sealed class FfmpegAudioExtractor(string ffmpegPath = "ffmpeg") : IAudioE
         using var process = FfmpegProcess.Start(ffmpegPath,
         [
             "-v", "error", "-ss", FfmpegProcess.Seconds(window.Start),
-            "-i", path, "-t", duration.ToString("F3", CultureInfo.InvariantCulture),
+            "-protocol_whitelist", "file", "-i", path, "-t", duration.ToString("F3", CultureInfo.InvariantCulture),
             "-vn", "-ac", "1", "-ar", SampleRate.ToString(CultureInfo.InvariantCulture),
             "-f", "s16le", "-",
         ]);
@@ -230,7 +230,7 @@ public sealed class FfmpegSubtitleTrackExtractor(
         string path, string map, CancellationToken ct)
     {
         using var process = FfmpegProcess.Start(ffmpegPath,
-        ["-v", "error", "-i", path, "-map", map, "-f", "srt", "-"]);
+        ["-v", "error", "-protocol_whitelist", "file", "-i", path, "-map", map, "-f", "srt", "-"]);
         var stdoutTask = process.StandardOutput.ReadToEndAsync(ct);
         var stderrTask = process.StandardError.ReadToEndAsync(ct);
         await FfmpegProcess.KillOnCancelAsync(process, ct).ConfigureAwait(false);

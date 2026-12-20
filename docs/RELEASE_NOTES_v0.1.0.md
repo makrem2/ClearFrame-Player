@@ -1,4 +1,4 @@
-# ClearFrame v0.1.0 - first MVP release
+# ClearFrame Player v0.1.0 - first MVP release
 
 Developed by Makrem Jebali - https://makremjebali.com/
 

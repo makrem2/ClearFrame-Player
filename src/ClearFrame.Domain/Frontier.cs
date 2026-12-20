@@ -134,7 +134,11 @@ public sealed class FrontierOverrideGate
             if (position < frontier) { _grantedAtFrontier = null; return true; }
             // Still inside the one authorized crossing while the frontier has not
             // advanced past the playhead (that case clears the grant above).
-            return _grantedAtFrontier is { } granted && granted <= frontier && position >= granted;
+            // Bounded: one crossing authorizes at most 120s past the granted
+            // frontier; beyond that a new explicit override is required.
+            return _grantedAtFrontier is { } granted && granted <= frontier
+                && position >= granted
+                && position.TotalSeconds <= granted.TotalSeconds + 120;
         }
     }
 

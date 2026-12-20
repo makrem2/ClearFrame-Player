@@ -34,7 +34,8 @@ public static class EvaluationHarness
             var boundaryErrors = new List<double>();
             foreach (var (pred, label, _) in pairs)
             {
-                if (!matchedPreds.Add(pred) || !matchedLabels.Add(label)) continue;
+                if (matchedPreds.Contains(pred) || matchedLabels.Contains(label)) continue;
+                matchedPreds.Add(pred); matchedLabels.Add(label);
                 boundaryErrors.Add(
                     (Math.Abs(pred.Interval.Start.Microseconds - label.Interval.Start.Microseconds)
                      + Math.Abs(pred.Interval.End.Microseconds - label.Interval.End.Microseconds))

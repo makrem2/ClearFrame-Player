@@ -88,6 +88,9 @@ internal sealed class MainWindow : Window
     private bool _playing;
     private readonly VideoSurface _surface = new();
     private string? _currentPath;
+    private int _openGeneration;
+    private CancellationTokenSource? _scanCts;
+    private readonly List<(CheckBox Box, CategoryToggle Toggle)> _categoryBoxes = [];
     private readonly Border _loading = new() { IsVisible = false };
     private readonly TextBlock _loadingText = new();
     private readonly ProgressBar _loadingBar = new() { Minimum = 0, Maximum = 1 };
@@ -159,7 +162,8 @@ internal sealed class MainWindow : Window
         foreach (var toggle in _viewModel.Categories)
         {
             var check = new CheckBox { Content = toggle.Category.ToString(), IsChecked = toggle.Enabled, Foreground = Brushes.White };
-            check.IsCheckedChanged += (_, _) => toggle.Enabled = check.IsChecked == true;
+            check.IsCheckedChanged += (_, _) => { toggle.Enabled = check.IsChecked == true; SaveState(); };
+            _categoryBoxes.Add((check, toggle));
             categories.Children.Add(check);
         }
 
@@ -285,6 +289,7 @@ internal sealed class MainWindow : Window
                 catch (Exception ex) { _status.Text = ex.Message; }
         });
         LoadState();
+        foreach (var (box, toggle) in _categoryBoxes) box.IsChecked = toggle.Enabled;
 
         // Backend events arrive on native threads: marshal to the UI thread.
         _engine.PositionChanged += (_, position) =>
@@ -311,8 +316,9 @@ internal sealed class MainWindow : Window
                 if (!_seekingPastSkip && skip is not null && skip.End > skip.Start)
                 {
                     _seekingPastSkip = true;
-                    _status.Text = $"Skipped filtered scene to {skip.End}.";
-                    _ = _engine.SeekAsync(skip.End, default)
+                    var target = MediaTimestamp.FromSeconds(Math.Min(skip.End.TotalSeconds, FrontierLimit()));
+                    _status.Text = $"Skipped filtered scene to {target}.";
+                    _ = _engine.SeekAsync(target, default)
                         .ContinueWith(_ => _seekingPastSkip = false,
                             TaskScheduler.FromCurrentSynchronizationContext());
                 }
@@ -358,7 +364,8 @@ internal sealed class MainWindow : Window
     {
         var entering = WindowState != WindowState.FullScreen;
         WindowState = entering ? WindowState.FullScreen : WindowState.Normal;
-        foreach (var control in _chrome) control.IsVisible = !entering;
+        foreach (var control in _chrome) control.IsVisible = !entering && control != _banner;
+        if (!entering) _banner.IsVisible = _viewModel.FrontierBannerVisible;
         foreach (var control in _controls) control.IsVisible = true;
         Cursor = Cursor.Default;
         if (entering)
@@ -408,6 +415,12 @@ internal sealed class MainWindow : Window
 
     private async Task OpenPathAsync(string path)
     {
+        var generation = ++_openGeneration;
+        _scanCts?.Cancel();
+        _scanCts = new CancellationTokenSource();
+        var scanToken = _scanCts.Token;
+        _skipIntervals = [];
+        _frontierPaused = false;
         var file = new FileInfo(path);
         _currentPath = path;
         _recent.Remove(path); _recent.Insert(0, path);
@@ -436,7 +449,8 @@ internal sealed class MainWindow : Window
         {
             var enabled = _viewModel.Categories.Where(c => c.Enabled)
                 .Select(c => c.Category).ToHashSet();
-            var scanner = new FilteringScanner(modelPath);
+            var scanner = await Task.Run(() => new FilteringScanner(modelPath)).ConfigureAwait(true);
+            if (generation != _openGeneration) { scanner.Dispose(); return; }
             var kissState = !enabled.Contains(ClearFrame.Domain.ContentCategory.Kissing)
                 ? ""
                 : scanner.KissingDetectorActive
@@ -455,7 +469,15 @@ internal sealed class MainWindow : Window
             var firstWindowDone = false;
             var progress = new Progress<double>(p =>
             {
+                if (generation != _openGeneration) return;
                 _scannedUntilSeconds = p * _durationSeconds;
+                // C1: resume check must run here too - while frontier-paused
+                // mpv emits no position events, so this is the only heartbeat.
+                if (_frontierPaused && (_scanComplete || _scannedUntilSeconds > _viewModel.Position.TotalSeconds + 30))
+                {
+                    _frontierPaused = false;
+                    _ = _engine.PlayAsync(default);
+                }
                 if (p >= 1) _scanComplete = true;
                 if (!firstWindowDone)
                 {
@@ -487,13 +509,21 @@ internal sealed class MainWindow : Window
             {
                 try
                 {
-                    _skipIntervals = await scanner.ScanAsync(
-                        path, enabled, progress, default,
-                        intervals => _skipIntervals = intervals).ConfigureAwait(false);
+                    var result = await scanner.ScanAsync(
+                        path, enabled, progress, scanToken,
+                        intervals => { if (generation == _openGeneration) _skipIntervals = intervals; }).ConfigureAwait(false);
+                    if (generation == _openGeneration) _skipIntervals = result;
                 }
+                catch (OperationCanceledException) { /* superseded by a newer file */ }
                 catch (Exception ex)
                 {
-                    Dispatcher.UIThread.Post(() => _status.Text = "Scan failed: " + ex.Message);
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        if (generation != _openGeneration) return;
+                        _scanComplete = true; // fail open with a loud status, never deadlock
+                        _frontierPaused = false;
+                        _status.Text = "Scan failed - playing WITHOUT filtering: " + ex.Message;
+                    });
                 }
                 finally { scanner.Dispose(); firstWindow.TrySetResult(); }
             });
