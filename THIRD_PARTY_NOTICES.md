@@ -12,7 +12,7 @@ repository. Their rows below say so explicitly.
 | VideoLAN.LibVLC.Windows | 3.0.24 (inspected, not bundled) | LGPL-2.1-or-later (package) | Plugin-by-plugin audit required before redistribution |
 | libmpv | shinchiro mpv-winbuild-cmake `mpv-dev-x86_64` build, fetched by `scripts/get-libmpv.ps1`, bundled in the installer only | GPL (that build) | Playback engine embedded in the Desktop app |
 | FFmpeg/FFprobe | Gyan build installed via winget, copied beside the exe by `scripts/build-installer.ps1`, bundled in the installer only | GPL build (check `ffmpeg -L` on the exact binaries shipped) | Frame/subtitle extraction; record the exact version and build flags for each release |
-| NotSoSafety vision nano | ONNX weights fetched by `scripts/get-model.ps1`, bundled in the installer only | Apache-2.0 (weights) | Nudity/sexual/suggestive detection. Training-data provenance clarification requested from the publisher on 17 Dec 2026; reply pending |
+| NotSoSafety vision nano | ONNX weights fetched by `scripts/get-model.ps1`, bundled in the installer only | Apache-2.0 (weights) | Nudity/sexual/suggestive detection. Redistribution permission confirmed in writing by the publisher (NotSoCompany) on 21 Dec 2026 |
 | SigLIP2 base patch16-256 | Quantized ONNX vision tower fetched by `scripts/get-kissing-model.ps1`, bundled in the installer only | Apache-2.0 | Zero-shot kissing detection; text prompts precomputed in `models/kissing-prompts.json` |
 | xUnit v3 | 4.0.4 | Apache-2.0 | Tests only |
 | Microsoft.Data.Sqlite | 10.0.16 | MIT | Persistence (bundles SQLite, public domain) |
