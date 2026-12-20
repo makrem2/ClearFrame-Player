@@ -1,12 +1,11 @@
-# ClearFrame (working name)
+# ClearFrame Player
 
 Developed by [Makrem Jebali](https://makremjebali.com/).
 
 Open-source, local-first video player and reusable content-filtering engine.
 Watch local files while automatically skipping content categories you choose
 (Nudity, Sex, Kissing, Suggestive, Sexual Dialogue). All analysis runs
-locally; the original file is never modified. License: GPL-3.0-or-later
-(see audit item C-07 on SDK licensing before contributing).
+locally; the original file is never modified. License: GPL-3.0-or-later.
 
 **Status: v0.1.0 MVP.** One-window Windows player (menus, fullscreen
 auto-hide, loading screen with scan progress), Safe Playback Frontier
@@ -22,7 +21,9 @@ on real-movie tests and not yet measured on a labelled benchmark — see
 
 Windows users: download **ClearFrame-Setup-0.1.0.exe** from the
 [Releases](../../releases) page and run it. No .NET SDK or extra installs
-needed. Developed by [Makrem Jebali](https://makremjebali.com/).
+needed.The installer is unsigned, so Windows SmartScreen may warn — choose "More info" then "Run anyway".
+
+Developed by [Makrem Jebali](https://makremjebali.com/).
 
 ## Build & test (Windows / Linux / macOS, .NET 10 SDK)
 
