@@ -1,0 +1,35 @@
+ClearFrame Player - Chrome Extension 0.2.3
+Developed by Makrem Jebali - https://makremjebali.com/
+
+INSTALL (2 minutes, no Chrome Web Store)
+1. Extract this zip. You get a folder: ClearFrame-Extension
+   Keep that folder where it is - Chrome loads the extension from it.
+   Do not delete or move it after installing.
+2. Open Chrome and go to: chrome://extensions
+3. Turn ON "Developer mode" (top-right).
+4. Click "Load unpacked" and select the ClearFrame-Extension folder.
+5. Open a website with a normal video and play it.
+   Badge bottom-left must say: ClearFrame: ON - filtering (...)
+
+Chrome may show a "developer mode extensions" warning when it starts.
+That is normal for extensions installed this way. Click Keep / dismiss it.
+
+WHAT IT DOES
+Skips/blurs nudity, sexual content, kissing and explicit subtitle
+dialogue in web videos. All analysis runs locally in your browser.
+No video frames leave your machine. Both AI models are included
+in this zip - nothing else to download.
+
+HONEST LIMITS
+- Netflix / Disney+ / Prime (DRM) and YouTube cannot be analysed;
+  the badge says OFF with the reason instead of pretending.
+- No scan-ahead like the desktop player: reaction is about 0.5-1s,
+  blur first, then skip. Kissing detection can lag a few seconds.
+- Only the largest video on the page is filtered.
+
+UPDATE
+Extract the new zip over the same folder, then chrome://extensions
+-> click the reload icon on ClearFrame.
+
+Desktop player (local files, scan-ahead): 
+https://github.com/makrem2/ClearFrame-Player/releases

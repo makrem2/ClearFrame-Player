@@ -15,11 +15,6 @@ background (it is slower than the explicit model), so its score can lag
 a few seconds; the badge shows it, "kiss clean", "kiss checking", or "kiss OFF" + reason.
 
 ## Install (developer mode)
-1. Put both model files in `extension/models/`:
-   `notsosafety-nano.onnx` and `siglip2-vision-q4.onnx`
-   (copy from the desktop project `models/local/`, or run
-   `scripts/get-model.ps1` and `scripts/get-kissing-model.ps1`).
-2. Chrome -> `chrome://extensions` -> enable Developer mode ->
-   Load unpacked -> select this `extension` folder.
-3. Open a site with a normal HTML5 video and play it. Badge bottom-left
-   must say "ClearFrame: ON - filtering (...)".
+Both model files are already included in `models/` in this zip.
+See INSTALL.txt for the 2-minute steps: chrome://extensions ->
+Developer mode ON -> Load unpacked -> select this folder.
