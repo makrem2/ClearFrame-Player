@@ -68,67 +68,43 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.rgb(10, 12, 20)) }
-
+        setContentView(R.layout.main)
         player = ExoPlayer.Builder(this).build()
-        playerView = layoutInflater.inflate(R.layout.player, root, false) as PlayerView
+        playerView = findViewById(R.id.player_view)
         playerView.player = player
         playerView.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
-        root.addView(playerView, FrameLayout.LayoutParams(-1, -1))
-
-        hideOverlay = TextView(this).apply {
-            text = "ClearFrame — scene hidden"
-            setTextColor(Color.rgb(255, 176, 32)); textSize = 22f; gravity = Gravity.CENTER
-            setBackgroundColor(Color.BLACK); visibility = View.GONE
+        badge = findViewById(R.id.badge)
+        hideOverlay = findViewById(R.id.hide_overlay)
+        val openBtn = findViewById<Button>(R.id.open_btn)
+        val urlBox = findViewById<EditText>(R.id.url_box)
+        val playUrlBtn = findViewById<Button>(R.id.play_url_btn)
+        openBtn.setOnClickListener {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE); type = "video/*"
+            }, 42)
         }
-        root.addView(hideOverlay, FrameLayout.LayoutParams(-1, -1))
-
-        badge = TextView(this).apply {
-            text = "ClearFrame: loading models…"
-            setTextColor(Color.rgb(255, 176, 32)); textSize = 13f
-            setBackgroundColor(Color.argb(235, 10, 12, 20)); setPadding(18, 10, 18, 10)
+        playUrlBtn.setOnClickListener {
+            val u = urlBox.text.toString().trim()
+            if (u.isNotEmpty()) play(Uri.parse(u))
         }
-        root.addView(badge, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply {
-            leftMargin = 16; bottomMargin = 16
-        })
-
-        val bar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; setBackgroundColor(Color.argb(220, 10, 12, 20))
-            setPadding(12, 8, 12, 8)
-        }
-        val openBtn = Button(this).apply {
-            text = "Open video file"; isFocusable = true
-            setOnClickListener {
-                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE); type = "video/*"
-                }, 42)
-            }
-        }
-        val urlBox = EditText(this).apply {
-            hint = "Stream URL (https://… .mp4/.m3u8)"; setTextColor(Color.WHITE)
-            setHintTextColor(Color.GRAY); isFocusable = true
-        }
-        val playUrlBtn = Button(this).apply {
-            text = "Play URL"; isFocusable = true
-            setOnClickListener {
-                val u = urlBox.text.toString().trim()
-                if (u.isNotEmpty()) play(Uri.parse(u))
-            }
-        }
-        bar.addView(openBtn)
-        bar.addView(urlBox, LinearLayout.LayoutParams(0, -2, 1f))
-        bar.addView(playUrlBtn)
-        root.addView(bar, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
-        setContentView(root)
         openBtn.requestFocus()
-
         inferPool.execute { loadModels() }
         handler.post(tick)
     }
 
+    @Deprecated("back")
+    override fun onBackPressed() {
+        val panel = findViewById<View>(R.id.home_panel)
+        if (panel.visibility != View.VISIBLE) {
+            player.pause(); panel.visibility = View.VISIBLE
+            findViewById<Button>(R.id.open_btn).requestFocus()
+        } else super.onBackPressed()
+    }
+
     private fun assetFile(name: String): File {
         val f = File(filesDir, name)
-        if (!f.exists() || f.length() == 0L) {
+        val expected = try { assets.openFd("models/$name").use { it.length } } catch (_: Exception) { -1L }
+        if (!f.exists() || (expected > 0 && f.length() != expected)) {
             assets.open("models/$name").use { input -> f.outputStream().use { input.copyTo(it) } }
         }
         return f
@@ -162,6 +138,7 @@ class MainActivity : Activity() {
     }
 
     private fun play(uri: Uri) {
+        findViewById<View>(R.id.home_panel).visibility = View.GONE
         player.setMediaItem(MediaItem.fromUri(uri))
         player.prepare(); player.play()
         badge.text = "ClearFrame: ON — filtering (nudity, sex, kissing)"

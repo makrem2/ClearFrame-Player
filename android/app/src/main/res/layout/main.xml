@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/player_view"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        app:surface_type="texture_view" />
+
+    <TextView android:id="@+id/hide_overlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#000000" android:gravity="center"
+        android:text="ClearFrame — scene hidden" android:textColor="#FFB020"
+        android:textSize="24sp" android:textStyle="bold" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/home_panel"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="top" android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ClearFrame" android:textColor="#FFFFFF"
+            android:textSize="40sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Watch clean. Nudity, sex and kissing hidden — everything else kept."
+            android:textColor="#A8B3CC" android:textSize="16sp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:background="@drawable/card_bg"
+            android:orientation="vertical" android:padding="20dp">
+
+            <Button android:id="@+id/open_btn"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:background="@drawable/btn_primary"
+                android:text="▶  Open video file" android:textColor="#14100A"
+                android:textSize="18sp" android:textStyle="bold"
+                android:stateListAnimator="@null" />
+
+            <EditText android:id="@+id/url_box"
+                android:layout_width="match_parent" android:layout_height="60dp"
+                android:layout_marginTop="14dp" android:background="@drawable/input_bg"
+                android:hint="Paste stream URL  (https://… .mp4 / .m3u8)"
+                android:inputType="textUri" android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:textColor="#FFFFFF" android:textColorHint="#6E7A99" android:textSize="16sp" />
+
+            <Button android:id="@+id/play_url_btn"
+                android:layout_width="match_parent" android:layout_height="60dp"
+                android:layout_marginTop="14dp" android:background="@drawable/btn_ghost"
+                android:text="Play stream URL" android:textColor="#FFFFFF"
+                android:textSize="17sp" android:textStyle="bold"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="100% local analysis · No cloud · Developed by Makrem Jebali"
+            android:textColor="#6E7A99" android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/badge"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp" android:layout_marginBottom="16dp"
+        android:background="@drawable/badge_bg"
+        android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="8dp" android:paddingBottom="8dp"
+        android:text="ClearFrame: loading models…"
+        android:textColor="#FFB020" android:textSize="13sp" />
+</FrameLayout>

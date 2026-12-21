@@ -15,10 +15,12 @@ jobs:
       - name: Fetch models (not committed)
         run: |
           mkdir -p android/app/src/main/assets/models
-          curl -sL -o android/app/src/main/assets/models/notsosafety-nano.onnx https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/main/onnx/s1-v3-nano-convnext.fp32.onnx
+          curl -sL -o android/app/src/main/assets/models/notsosafety-nano.onnx https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/main/onnx/notsosafety-vision-nano.fp32.onnx
           curl -sL -o android/app/src/main/assets/models/siglip2-vision-q4.onnx https://huggingface.co/onnx-community/siglip2-base-patch16-256-ONNX/resolve/main/onnx/vision_model_q4.onnx
           cp models/local/kissing-prompts.json android/app/src/main/assets/models/ 2>/dev/null || cp extension/models/kissing-prompts.json android/app/src/main/assets/models/
           ls -lh android/app/src/main/assets/models/
+          test $(stat -c%s android/app/src/main/assets/models/notsosafety-nano.onnx) -gt 1000000
+          test $(stat -c%s android/app/src/main/assets/models/siglip2-vision-q4.onnx) -gt 1000000
       - name: Build debug APK
         working-directory: android
         run: gradle assembleDebug --console=plain
